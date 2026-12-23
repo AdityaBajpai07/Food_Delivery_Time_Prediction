@@ -6,16 +6,18 @@ An end-to-end machine learning project predicting food delivery times (`Time_tak
 ```text
 Food_Delivery_Time_Prediction/
 ├── Data/
-│   ├── train.csv                       # Raw dataset
-│   └── Cleaned_Data.csv                # Cleaned & feature-engineered dataset (45,593 rows)
+│   ├── train.csv                    # Raw dataset
+│   └── cleaned_Data.csv             # Cleaned & feature-engineered dataset (45,593 rows)
 ├── models/
-│   └── lgbm_delivery_pipeline.joblib   # Serialized tuned LightGBM + preprocessor pipeline
+│   └── lgbm_delivery_pipeline.joblib # Serialized tuned LightGBM + preprocessor pipeline
 ├── Notebook/
-│   ├── 01_explore.ipynb                # Initial data inspection, missing value & anomaly cleaning
-│   ├── 02_eda_pipeline.ipynb           # Diagnostic EDA, ColumnTransformer pipeline & baseline model
-│   └── 03_model_experiment.ipynb       # Model benchmarking, residual diagnostics & hyperparameter tuning
+│   ├── 01_explore.ipynb             # Initial data inspection, missing value & anomaly cleaning
+│   ├── 02_eda_pipeline.ipynb        # Diagnostic EDA, ColumnTransformer pipeline & baseline model
+│   ├── 03_model_experiment.ipynb    # Model benchmarking, residual diagnostics & hyperparameter tuning
+│   └── 04_shap_explainability.ipynb # SHAP global/local explainability, error audit & pruning
 ├── .gitignore
 └── README.md
+```
 
 ## 📅 Weekly Progress Log
 
@@ -31,6 +33,10 @@ Food_Delivery_Time_Prediction/
 * Tuned LightGBM via `RandomizedSearchCV` (20 iterations, 5-fold CV), improving Test performance to **MAE: `±3.14 min`**, **RMSE: `±3.93 min`**, and **R²: `0.8237`** (5-fold CV R²: `0.8248`).
 * Exported the complete production-ready preprocessing + model pipeline via `joblib` (`models/lgbm_delivery_pipeline.joblib`).
 
-**Week 3 (Upcoming):** Model explainability (SHAP global & local feature importance) and edge-case validation.
+**Week 3 (Completed):**
+* Performed global & local **SHAP explainability** (beeswarm, bar, and waterfall plots) on the tuned LightGBM pipeline (`models/lgbm_delivery_pipeline.joblib`).
+* Analyzed feature interactions via **SHAP dependence plots**, uncovering sharp non-linear threshold "cliffs" at the scaled mean (`0.0`) for both `Distance(KM)` and `Delivery_person_Age`, with poor vehicle condition amplifying delays.
+* Conducted a **worst-error audit** on top-5 misses (~17–25 min gaps). The #1 miss (Order #3961: actual `54 min` vs. predicted `28.97 min`) showed that a `Low` traffic tag pulled the prediction down by `-4.53 min`, pointing to unobserved real-world delays missing from the dataset.
+* Ran a **feature pruning experiment** dropping the 11 weakest features (mean `|SHAP| < 0.25 min`). Pruning slightly worsened performance (MAE: `3.1441` → `3.1788 min` | RMSE: `3.9321` → `3.9786 min`), so the full **23-feature baseline pipeline** was retained.
 
 **Week 4 (Upcoming):** Interactive Streamlit prediction app deployment.

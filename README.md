@@ -1,4 +1,4 @@
-# Food Delivery Time Prediction 🛵⏱️
+# Food Delivery Time Prediction 🚴‍♂️🍔
 
 An end-to-end machine learning project predicting food delivery times (`Time_taken(min)`) across 45,593 delivery orders using domain feature engineering, leakage-free preprocessing pipelines, and regression modeling.
 
@@ -7,16 +7,18 @@ An end-to-end machine learning project predicting food delivery times (`Time_tak
 Food_Delivery_Time_Prediction/
 ├── Data/
 │   ├── train.csv                    # Raw dataset
-│   └── cleaned_Data.csv             # Cleaned & feature-engineered dataset (45,593 rows)
+│   └── Cleaned_Data.csv             # Cleaned & feature-engineered dataset (45,593 rows)
 ├── models/
 │   └── lgbm_delivery_pipeline.joblib # Serialized tuned LightGBM + preprocessor pipeline
 ├── Notebook/
 │   ├── 01_explore.ipynb             # Initial data inspection, missing value & anomaly cleaning
-│   ├── 02_eda_pipeline.ipynb        # Diagnostic EDA, ColumnTransformer pipeline & baseline model
-│   ├── 03_model_experiment.ipynb    # Model benchmarking, residual diagnostics & hyperparameter tuning
+│   ├── 02_eda_pipeline.ipynb          # Diagnostic EDA, ColumnTransformer pipeline & baseline model
+│   ├── 03_model_experiment.ipynb      # Model benchmarking, residual diagnostics & hyperparameter tuning
 │   └── 04_shap_explainability.ipynb # SHAP global/local explainability, error audit & pruning
 ├── .gitignore
-└── README.md
+├── app.py                           # Interactive Streamlit inference app
+├── README.md
+└── requirements.txt                 # Pinned runtime dependencies for local & cloud deployment
 ```
 
 ## 📅 Weekly Progress Log
@@ -35,8 +37,10 @@ Food_Delivery_Time_Prediction/
 
 **Week 3 (Completed):**
 * Performed global & local **SHAP explainability** (beeswarm, bar, and waterfall plots) on the tuned LightGBM pipeline (`models/lgbm_delivery_pipeline.joblib`).
-* Analyzed feature interactions via **SHAP dependence plots**, uncovering sharp non-linear threshold "cliffs" at the scaled mean (`0.0`) for both `Distance(KM)` and `Delivery_person_Age`, with poor vehicle condition amplifying delays.
+* Analyzed feature interactions via **SHAP dependence plots**, uncovering sharp non-linear threshold "cliffs" at the scaled mean (`0.0`) for both `Distance(KM)` and `delivery_person_Age`, with poor vehicle condition amplifying delays.
 * Conducted a **worst-error audit** on top-5 misses (~17–25 min gaps). The #1 miss (Order #3961: actual `54 min` vs. predicted `28.97 min`) showed that a `Low` traffic tag pulled the prediction down by `-4.53 min`, pointing to unobserved real-world delays missing from the dataset.
 * Ran a **feature pruning experiment** dropping the 11 weakest features (mean `|SHAP| < 0.25 min`). Pruning slightly worsened performance (MAE: `3.1441` → `3.1788 min` | RMSE: `3.9321` → `3.9786 min`), so the full **23-feature baseline pipeline** was retained.
 
-**Week 4 (Upcoming):** Interactive Streamlit prediction app deployment.
+**Week 4 (Completed):**
+* Built and locally verified `app.py` with the 14-feature inference form and MAE-based expected range (`±3.14 min`).
+* Pinned dependencies in `requirements.txt`, pushed updates to GitHub (`1df12c6`), made the repository public, and deployed the live app on Streamlit Community Cloud (`https://fooddeliverytimeprediction-pvc7tsqzxeqkzgt85gclapp.streamlit.app`).

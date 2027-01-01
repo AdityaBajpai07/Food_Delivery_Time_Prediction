@@ -44,4 +44,4 @@ Food_Delivery_Time_Prediction/
 **Week 4 (Completed):**
 * Built and locally verified `app.py` with the 14-feature inference form and MAE-based expected range (`±3.14 min`).
 * Pinned dependencies in `requirements.txt`, pushed updates to GitHub (`1df12c6`), made the repository public, and deployed the live app on Streamlit Community Cloud.
-* [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fooddeliverytimeprediction-pvc7tsqzxeqkzgt85gclapp.streamlit.app)
+* [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fooddeliverytimeprediction-pvc7tsqzxekqzgt85gclapp.streamlit.app)
